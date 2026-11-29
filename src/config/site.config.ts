@@ -21,12 +21,17 @@ export interface SiteConfig {
   };
 }
 
+const defaultDomain = "https://meilleur-scooter-sous-marin.com";
+const envDomain = typeof process !== 'undefined' ? process.env?.SITE_URL : undefined;
+const resolvedDomain = (envDomain ? (envDomain.startsWith('http') ? envDomain : `https://${envDomain}`) : defaultDomain).replace(/\/$/, '');
+const resolvedHost = resolvedDomain.replace(/^https?:\/\//, '');
+
 export const siteConfig: SiteConfig = {
   siteName: "AquaPropulse",
-  siteDomain: "https://meilleur-scooter-sous-marin.fr",
+  siteDomain: resolvedDomain,
   tagline: "Le comparatif indépendant des meilleurs scooters et propulseurs sous-marins",
   description: "Comparez les meilleurs scooters sous-marins : tests, avis d'experts, puissance et autonomie pour choisir le propulseur aquatique idéal au meilleur prix.",
-  contactEmail: "contact@meilleur-scooter-sous-marin.fr",
+  contactEmail: `contact@${resolvedHost}`,
   primaryKeyword: "Meilleur scooter sous marin",
   homeSeoTitle: "Meilleur scooter sous marin : Comparatif, Tests & Guide",
   homeH1: "Meilleur scooter sous marin",
