@@ -64,12 +64,15 @@ const Content = content ? (await render(content)).Content : null;
 // Algorithme de scoring de conversion Top 3 : Marque + Prix sérieux + Volume Avis + Note
 const scoredProducts = products.map(p => {
   let score = 0;
+  const brand = (p.data.marque || '').trim();
   const title = (p.data.titre || '').trim();
   const firstWord = title.split(' ')[0] || '';
-  const isGeneric = /^(inverter|convertisseur|poste|raboteuse|decoupeur|scooter|valise|controleur|remontoir|jumelle)/i.test(firstWord);
+  const isGeneric = brand
+    ? (brand.toLowerCase() === 'générique' || brand.toLowerCase() === 'sans marque')
+    : /^(inverter|convertisseur|poste|raboteuse|decoupeur|scooter|valise|controleur|remontoir|jumelle|télescope)/i.test(firstWord);
 
-  // 1. Bonus Marque détectée (+500 pts)
-  if (!isGeneric && firstWord.length > 2) {
+  // 1. Bonus Marque réputée / détectée (+500 pts)
+  if (!isGeneric && (brand.length > 1 || firstWord.length > 2)) {
     score += 500;
   }
 
@@ -95,21 +98,33 @@ const scoredProducts = products.map(p => {
 const sortedScored = [...scoredProducts].sort((a, b) => b.score - a.score);
 const top3Products = sortedScored.slice(0, 3).map(item => item.produit);
 
-// SEO Title (sans branding parasite ni dates)
-let seoTitle = content?.data.titre_seo || `Meilleurs modèles ${categoryName} : Guide et Comparatif`;
-seoTitle = seoTitle.replace(/\s*\|\s*.*$/i, '').replace(/\b202[0-9]\b/g, '').replace(/\s+/g, ' ').trim();
-if (!seoTitle.toLowerCase().startsWith('meilleur')) {
-  seoTitle = `Meilleurs modèles ${seoTitle} : Guide et Comparatif`;
+// SEO Title anti-cannibalisation : strictement dédié à 'Comparatif [Catégorie]'
+let rawTitle = content?.data.titre_seo || `Comparatif ${categoryName} : Guide d'Achat et Tests`;
+rawTitle = rawTitle.replace(/\s*\|\s*.*$/i, '').replace(/\b202[0-9]\b/g, '').replace(/\s+/g, ' ').trim();
+// Élimination stricte de tout terme "meilleur(e)(s)" pour préserver l'exclusivité de l'accueil
+let seoTitle = rawTitle.replace(/^(?:les\s+)?meilleure?s?\s+(?:modèles\s+)?/i, 'Comparatif ');
+seoTitle = seoTitle.replace(/\bmeilleure?s?\s+modèles\b/gi, 'modèles').replace(/\bmeilleure?s?\b/gi, '');
+seoTitle = seoTitle.replace(/\s{2,}/g, ' ').trim();
+if (!/^comparatif\b/i.test(seoTitle)) {
+  seoTitle = `Comparatif ${seoTitle}`;
+}
+if (!seoTitle.includes(':') && !seoTitle.includes('-')) {
+  seoTitle = `${seoTitle} : Guide d'Achat et Tests`;
 }
 if (seoTitle.length > 90) seoTitle = seoTitle.slice(0, 87) + '...';
 
-// H1 Lisible et percutant
-const pageHeading = content?.data.titre_h1 || (categoryName.toLowerCase().startsWith('meilleur') 
-  ? categoryName 
-  : `Comparatif : ${categoryName}`);
+// H1 Lisible et percutant anti-cannibalisation
+let rawH1 = content?.data.titre_h1 || `Comparatif : ${categoryName}`;
+rawH1 = rawH1.replace(/\b202[0-9]\b/g, '').replace(/\s+/g, ' ').trim();
+rawH1 = rawH1.replace(/^comparatif\s+(?:des\s+meilleure?s?|du\s+meilleur|de\s+la\s+meilleure)\s+/i, 'Comparatif : ');
+rawH1 = rawH1.replace(/^(?:les\s+)?meilleure?s?\s+/i, 'Comparatif : ');
+rawH1 = rawH1.replace(/\bmeilleure?s?\b/gi, '').replace(/\s{2,}/g, ' ').trim();
+const pageHeading = rawH1.startsWith('Comparatif') ? rawH1 : `Comparatif : ${rawH1}`;
 
-let seoDescription = content?.data.description_seo || `Découvrez notre comparatif complet et sélection pour ${categoryName}. Analyse technique, tests et conseils d'experts.`;
+let seoDescription = content?.data.description_seo || `Découvrez notre comparatif complet et notre sélection pour ${categoryName}. Analyse technique, tests et conseils d'experts.`;
 seoDescription = seoDescription.replace(/\b202[0-9]\b/g, '').replace(/\s+/g, ' ').trim();
+seoDescription = seoDescription.replace(/\bmeilleure?s?\s+modèles\b/gi, 'modèles recommandés');
+seoDescription = seoDescription.replace(/\bmeilleure?s?\b/gi, 'sélectionnés');
 if (seoDescription.length < 80) {
   const supplement = ` Guide d'achat complet.`;
   if ((seoDescription + supplement).length <= 150) {

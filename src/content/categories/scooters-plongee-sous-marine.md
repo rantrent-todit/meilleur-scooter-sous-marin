@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters pour plongée sous-marine bouteille"
-titre_seo: "Meilleurs Scooters pour plongée sous-marine bouteille : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters pour plongée sous-marine bouteille"
+titre_seo: "Comparatif Scooters pour plongée sous-marine bouteille : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Scooters pour plongée sous-marine bouteille. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle poussée minimale est requise pour propulser un plongeur avec bi-bouteille et combinaison étanche ?"

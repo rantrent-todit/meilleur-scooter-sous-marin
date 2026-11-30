@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins compacts de voyage"
-titre_seo: "Meilleurs Scooters sous-marins compacts de voyage : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins compacts de voyage"
+titre_seo: "Comparatif Scooters sous-marins compacts de voyage : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Scooters sous-marins compacts de voyage. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle est la limite de capacité de batterie autorisée en avion pour un scooter sous-marin de voyage ?"

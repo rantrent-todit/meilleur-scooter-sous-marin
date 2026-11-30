@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins pas chers et d"
-titre_seo: "Meilleurs Scooters sous-marins pas chers et d : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins pas chers et d"
+titre_seo: "Comparatif Scooters sous-marins pas chers et d : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Scooters sous-marins pas chers et d. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle est la différence technique entre un moteur à balais et un moteur brushless sur un scooter sous-marin économique ?"

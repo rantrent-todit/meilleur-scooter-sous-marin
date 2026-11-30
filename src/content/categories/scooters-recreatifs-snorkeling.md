@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins récréatifs et snorkeling"
-titre_seo: "Meilleurs Scooters sous-marins récréatifs et snorkeling : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins récréatifs et snorkeling"
+titre_seo: "Comparatif Scooters sous-marins récréatifs et snorkeling : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour scooters sous-marins récréatifs et snorkeling. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle capacité de batterie choisir pour pouvoir emporter son scooter sous-marin en avion ?"

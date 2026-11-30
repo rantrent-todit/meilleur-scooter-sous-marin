@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins bi-moteurs"
-titre_seo: "Meilleurs Scooters sous-marins bi-moteurs : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins bi-moteurs"
+titre_seo: "Comparatif Scooters sous-marins bi-moteurs : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Scooters sous-marins bi-moteurs. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle est la principale différence hydrodynamique entre un scooter mono-moteur et un modèle bi-moteur ?"

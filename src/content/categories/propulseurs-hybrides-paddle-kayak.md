@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Propulseurs modulaires pour paddle et kayak"
-titre_seo: "Meilleurs Propulseurs modulaires pour paddle et kayak : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Propulseurs modulaires pour paddle et kayak"
+titre_seo: "Comparatif Propulseurs modulaires pour paddle et kayak : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Propulseurs modulaires pour paddle et kayak. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle est la différence entre un propulseur modulaire et un moteur hors-bord électrique classique ?"

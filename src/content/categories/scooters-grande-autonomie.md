@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins à grande autonomie"
-titre_seo: "Meilleurs Scooters sous-marins à grande autonomie : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins à grande autonomie"
+titre_seo: "Comparatif Scooters sous-marins à grande autonomie : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour Scooters sous-marins à grande autonomie. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle chimie de batterie garantit la plus grande autonomie pour un scooter sous-marin ?"

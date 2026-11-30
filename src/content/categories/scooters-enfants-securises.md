@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs Scooters sous-marins pour enfants et débutants"
-titre_seo: "Meilleurs Scooters sous-marins pour enfants et débutants : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : Scooters sous-marins pour enfants et débutants"
+titre_seo: "Comparatif Scooters sous-marins pour enfants et débutants : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour scooters sous-marins pour enfants et débutants. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quelle est la différence fondamentale de sécurité entre un modèle enfant et un modèle adulte ?"

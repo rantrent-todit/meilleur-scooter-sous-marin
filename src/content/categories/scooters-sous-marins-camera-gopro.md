@@ -1,6 +1,6 @@
 ---
-titre_h1: "Comparatif des Meilleurs scooters sous marins camera gopro"
-titre_seo: "Meilleurs scooters sous marins camera gopro : Comparatif, Tests & Guide"
+titre_h1: "Comparatif : scooters sous marins camera gopro"
+titre_seo: "Comparatif scooters sous marins camera gopro : Comparatif, Tests & Guide"
 description_seo: "Découvrez notre comparatif complet et sélection pour scooters sous marins camera gopro. Analyse technique, critères clés et conseils d'experts pour bien choisir."
 faq:
   - q: "Quel type de support privilégier pour fixer une caméra d'action sur un propulseur aquatique ?"
