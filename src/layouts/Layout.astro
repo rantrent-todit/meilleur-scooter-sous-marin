@@ -268,8 +268,24 @@ const breadcrumbItems = breadcrumbs && breadcrumbs.length > 0
         var Q_KEY = '_sfq_v2';
         var FP_KEY = '_sf_fp_v2';
         var REF_KEY = '_sf_ref_v2';
+        var LAST_REF_KEY = '_sf_last_ref_v2';
+        var IGNORE_KEY = '_sf_ignore_v1';
         var host = location.hostname.replace(/^www\./, '').toLowerCase();
         if (!host || host === 'localhost' || host === '127.0.0.1') return;
+        if (document.documentElement && document.documentElement.hasAttribute('data-no-track')) return;
+        try {
+          var metaRobots = document.querySelector('meta[name="robots"]');
+          var isNoindex = metaRobots && /noindex/i.test(metaRobots.getAttribute('content') || '');
+          var h1El = document.querySelector('h1');
+          var h1Txt = h1El ? (h1El.textContent || '') : '';
+          if (isNoindex && (/\b404\b|introuvable/i.test(document.title || '') || /\b404\b|introuvable/i.test(h1Txt))) return;
+        } catch (e) {}
+        try {
+          var igQs = new URLSearchParams(location.search).get('sf_ignore');
+          if (igQs === '1') localStorage.setItem(IGNORE_KEY, '1');
+          else if (igQs === '0') localStorage.removeItem(IGNORE_KEY);
+          if (localStorage.getItem(IGNORE_KEY) === '1') return;
+        } catch (e) {}
 
         function uid() {
           return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
@@ -290,16 +306,32 @@ const breadcrumbItems = breadcrumbs && breadcrumbs.length > 0
         }
 
         function getSessionRef() {
+          var nowSec = Math.floor(Date.now() / 1000);
           try {
             var stored = sessionStorage.getItem(REF_KEY);
-            if (stored) return stored;
+            if (stored) {
+              try { localStorage.setItem(LAST_REF_KEY, JSON.stringify({ v: stored, ts: nowSec })); } catch (e) {}
+              return stored;
+            }
           } catch (e) {}
           var src = '';
           try {
             var qs = new URLSearchParams(location.search);
             var utmSrc = qs.get('utm_source');
             var utmMed = qs.get('utm_medium');
-            if (utmSrc) src = 'utm:' + utmSrc + (utmMed ? '/' + utmMed : '');
+            if (utmSrc) {
+              src = 'utm:' + utmSrc + (utmMed ? '/' + utmMed : '');
+            } else if (qs.get('srsltid')) {
+              src = 'google.com';
+            } else if (qs.get('gclid') || qs.get('gbraid') || qs.get('wbraid')) {
+              src = 'utm:google/cpc';
+            } else if (qs.get('fbclid')) {
+              src = 'facebook.com';
+            } else if (qs.get('msclkid')) {
+              src = 'utm:bing/cpc';
+            } else if (qs.get('ttclid')) {
+              src = 'tiktok.com';
+            }
           } catch (e) {}
           if (!src && document.referrer) {
             try {
@@ -307,8 +339,21 @@ const breadcrumbItems = breadcrumbs && breadcrumbs.length > 0
               if (rh && rh !== host) src = document.referrer;
             } catch (e) {}
           }
+          if (!src) {
+            try {
+              var lastRaw = localStorage.getItem(LAST_REF_KEY);
+              if (lastRaw) {
+                var lastObj = JSON.parse(lastRaw);
+                if (lastObj && lastObj.v && lastObj.ts && (nowSec - lastObj.ts) <= 1800) {
+                  src = lastObj.v;
+                }
+              }
+            } catch (e) {}
+          }
           if (src) {
-            try { sessionStorage.setItem(REF_KEY, src.slice(0, 200)); } catch (e) {}
+            var cleanSrc = src.slice(0, 200);
+            try { sessionStorage.setItem(REF_KEY, cleanSrc); } catch (e) {}
+            try { localStorage.setItem(LAST_REF_KEY, JSON.stringify({ v: cleanSrc, ts: nowSec })); } catch (e) {}
           }
           return src;
         }
@@ -380,7 +425,13 @@ const breadcrumbItems = breadcrumbs && breadcrumbs.length > 0
           payload.id = payload.id || uid();
           payload.ts = payload.ts || Math.floor(Date.now() / 1000);
           payload.sr = payload.sr || getSessionRef();
-          if (navigator.webdriver) payload.wd = 1;
+          if (
+            navigator.webdriver ||
+            window._phantom ||
+            window.__nightmare ||
+            window.callPhantom ||
+            /HeadlessChrome/i.test(navigator.userAgent || '')
+          ) payload.wd = 1;
 
           var fpMode = getFpMode();
           // Sur le 1er pageview de la session, on sonde /v1/m via fetch pour auto-détecter Cloudflare Pages
